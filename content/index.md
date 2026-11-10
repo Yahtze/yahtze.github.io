@@ -11,27 +11,33 @@ order: 1
   </div>
 </div>
 
-Hi, I'm Yathin Reddy Duvuru (Yahtze). Welcome to my Blog!
+Hi, I'm Yathin Reddy Duvuru (Yahtze), an M.S. Computer Science student at NYU Tandon working on making LLM systems faster, more reliable, and easier to trust.
 
-I build systems that make large language models more reliable, efficient, and deployable in production. My work spans the full LLM application stack — from retrieval and context engineering to multi-agent orchestration, evaluation, and infrastructure. I've designed adaptive RAG pipelines, reusable embedding architectures, durable indexing workflows, and observability frameworks that help AI systems retrieve better context, reason more effectively, and remain measurable in production. Check out my [[projects]] to see some of this work in action.
+I spend most of my time across the LLM application stack: adaptive RAG pipelines, multimodal embedding infrastructure with durable reindexing, multi-agent orchestration, and the observability and evaluation tooling that keeps these systems measurable in production. Along the way I've migrated a platform to a multi-agent LangGraph architecture (+35% task completion), cut cloud dependence for a geospatial platform while growing its storage 10×, and built hybrid retrieval and semantic caching that serve repeat queries in under 75ms. See my [[projects]] for the details.
 
-My research began in machine learning interpretability and time-series forecasting, resulting in published work on explainable deep learning models for solar energy prediction. More recently, I've applied explainability techniques to vision-language models, using attribution methods alongside grounding and segmentation models to study model attention, behavior, and failure modes. I'm interested in building evaluation methodologies that make modern AI systems more transparent, auditable, and trustworthy. You can read more about my research background in my [[experience]].
+My research roots are in interpretability. I published work on explainable LSTM forecasting for solar power, and now I use attribution methods together with grounding and segmentation models (Transformer Explainability, GroundingDINO, SAM) to probe where vision-language models look and why they fail. I care about evaluation methods that make AI systems transparent, auditable, and trustworthy. More in my [[experience]].
 
-My current interests extend beyond LLM applications into the models themselves. I'm particularly interested in LLM post-training, preference optimization, inference optimization, and systems techniques that improve model quality while reducing latency and serving costs. Feel free to [[contact]] me if you'd like to connect.
+Lately I've been going deeper into the models themselves: speculative decoding and other inference optimizations, LLM post-training, and preference optimization, all aimed at better quality at lower latency and serving cost. If any of that overlaps with what you're working on, feel free to [[contact]] me.
 
 ## Technical Skills
 
-**ML:**
-PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, LightGBM, MLFlow, SHAP, Captum, Accelerate
-
-**Generative AI:**
-LangChain, LangGraph, LlamaIndex, Nano-GraphRAG, Qdrant, ChromaDB, Ollama, Chainlit, AutoResearch, Coding CLIs (Codex, Claude Code, OpenCode)
-
 **Languages & Backend:**
-Python, C/C++, SQL, JavaScript, FastAPI, Flask, PostgreSQL, MongoDB
+Python, C/C++, SQL, JavaScript, TypeScript, FastAPI, Flask, SQLAlchemy, PostgreSQL, MongoDB, Redis, Celery
+
+**ML & Research:**
+PyTorch, PyTorch Lightning, TensorFlow, Hugging Face Transformers, Scikit-learn, OpenCV, XGBoost, LightGBM, Hydra, MLflow, Apache Spark
+
+**Explainability:**
+SHAP, Captum, Transformer Explainability, GroundingDINO, SAM
+
+**LLM Training & Inference:**
+Hugging Face Accelerate, TRL, PEFT/LoRA, GRPO, bitsandbytes, vLLM, Triton Inference Server, MLX, Speculative Decoding, KV Caching, FP8/BF16 Mixed Precision
+
+**Generative AI & Agents:**
+LangChain, LangGraph, LangSmith, LlamaIndex, Nano-GraphRAG, Qdrant, ChromaDB, Ollama, Chainlit, Coding CLIs (Codex, Claude Code, OpenCode)
 
 **Cloud & DevOps:**
-AWS, Docker, Kubernetes, Terraform, Git, Linux, ArgoCD, Travis CI, Postman
+AWS (Lambda, API Gateway, DynamoDB, DAX), Docker, Kubernetes, Helm, Terraform, Ansible, ArgoCD, Prometheus, Grafana, Nginx, Linux, Git
 
 **Data Analysis:**
 NumPy, Matplotlib, Seaborn

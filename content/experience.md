@@ -3,7 +3,7 @@ title: Experience
 order: 3
 ---
 
-My journey in AI and research started at SRM Institute in Chennai, where I built a foundation in machine learning and time-series forecasting, earning the Department Silver Medal at Research Day 2025. That work sparked a deeper interest in model interpretability and trustworthy AI, leading me to pursue research at NYU's Center for Urban Science and Progress, where I now evaluate and audit vision-language models using explainability frameworks. Along the way, I joined NYU Stern's business school as a Graduate Assistant Developer, architecting multi-agent systems and building scalable AI infrastructure, and NYU's AI Center of Excellence, where I engineer multimodal embedding infrastructure for knowledge bases. Today, I work across all four roles — pushing the boundaries of agentic AI, model evaluation, and production ML systems.
+My path into AI started at SRM Institute in Chennai, where I built a foundation in machine learning and time-series forecasting, published a paper on explainable LSTM models for solar power, and won the Department Silver Medal at Research Day 2025. That work sparked a lasting interest in interpretability and trustworthy AI. I'm now pursuing my M.S. in Computer Science at NYU Tandon (GPA 3.95/4.0), where I've worked across research and engineering: auditing vision-language models with explainability tools at NYU's Center for Urban Science and Progress, building multimodal embedding infrastructure at NYU's AI Center of Excellence, and, earlier, rebuilding a multi-agent LangGraph platform at NYU Stern.
 
 ## New York University, Center for Urban Science and Progress
 
@@ -16,6 +16,7 @@ My journey in AI and research started at SRM Institute in Chennai, where I built
 - Created a comparative evaluation pipeline for a fine-tuned RemoteCLIP model (RoofNet), using Transformer Explainability, GroundingDINO, and SAM to perform model attention analysis on the hold-out set of 625 satellite images.
 - Designed preprocessing pipelines for external remote sensing datasets, including class remapping and crop generation, to benchmark frozen-weight transfer learning performance of the RoofNet model.
 - Migrated the GeoFlood Studio platform from Cesium Ion to a self-hosted TiTiler/Nginx/GDAL architecture on NYU on-prem infrastructure, cutting cloud dependencies and increasing storage capacity 10x.
+- Added Nginx reverse-proxy caching for geospatial tiles so repeated requests skip TiTiler entirely, reducing redundant processing and backend load by 80%.
 
 ---
 
@@ -57,3 +58,25 @@ My journey in AI and research started at SRM Institute in Chennai, where I built
 - Optimized model architectures and engineered domain-specific features using polynomial feature augmentation, achieving a 10% RMSE reduction over traditional statistical and regression baselines.
 - Developed a Genetic Algorithm script for automated hyperparameter optimization, reducing RMSE by an additional 4% while minimizing manual tuning effort.
 - Awarded the Department Silver Medal at SRM Research Day 2025.
+
+---
+
+## Education
+
+### New York University, Tandon School of Engineering
+
+**New York, NY** | *Sep 2025 – May 2027*
+
+M.S. in Computer Science, GPA 3.95/4.0
+
+### SRM Institute of Science and Technology
+
+**Chennai, India** | *Sep 2021 – May 2025*
+
+B.Tech. in Computer Science and Engineering, GPA 9.49/10.0
+
+---
+
+## Publications
+
+Yathin Reddy D., Seshank M., Saranya P. *Photovoltaic Cell Power Forecasting Using LSTM with XAI Integration.* Springer LNNS, 2024. [doi:10.1007/978-981-96-7514-2_22](https://doi.org/10.1007/978-981-96-7514-2_22)
