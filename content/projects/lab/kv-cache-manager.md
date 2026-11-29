@@ -20,7 +20,7 @@ A small, deliberately naive KV cache manager for autoregressive LLM inference, w
 
 ## Scope
 
-This is a learning project built around a greedy decoding baseline, not a production serving engine. It pairs naturally with my [[projects/speculative-decoding|speculative decoding]] work as a way to understand where inference latency and memory actually go.
+This is a learning project built around a greedy decoding baseline, not a production serving engine. It pairs naturally with my [[projects/lab/speculative-decoding|speculative decoding]] work as a way to understand where inference latency and memory actually go.
 
 ## Tech Stack
 
