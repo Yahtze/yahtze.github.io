@@ -17,6 +17,9 @@ My path into AI started at SRM Institute in Chennai, where I built a foundation 
 - Designed preprocessing pipelines for external remote sensing datasets, including class remapping and crop generation, to benchmark frozen-weight transfer learning performance of the RoofNet model.
 - Migrated the GeoFlood Studio platform from Cesium Ion to a self-hosted TiTiler/Nginx/GDAL architecture on NYU on-prem infrastructure, cutting cloud dependencies and increasing storage capacity 10x.
 - Added Nginx reverse-proxy caching for geospatial tiles so repeated requests skip TiTiler entirely, reducing redundant processing and backend load by 80%.
+- Ported the coastal flood and damage simulators for the lower Manhattan adaptation study from NumPy to batched float32 PyTorch, running 9x to 44x faster (flood) and 12x to 76x faster (damage) on an Apple GPU at 32 to 4,000 storms per call.
+- Validated the float32 path against the original float64 models: 3.7e-6 m maximum flood-height error and zero damage-model decision flips across 384M comparisons, with a float64 PyTorch reference matching to 1e-15.
+- Cut PPO training time per update from 7.1 s to 0.375 s (about 19x) with batched environments, and sped up PSO plan scoring about 10x at default size (projected from per-plan timings, not a full run).
 
 ---
 
