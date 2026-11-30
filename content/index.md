@@ -7,17 +7,17 @@ order: 1
   <img src="/static/profile.jpg" alt="Yathin Reddy Duvuru" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--lightgray); flex-shrink: 0;" />
   <div>
     <h1 style="margin: 0 0 0.25rem 0;">Yathin Reddy Duvuru (Yahtze)</h1>
-    <p style="margin: 0; opacity: 0.7;">LLM Systems · ML Research · Trustworthy AI</p>
+    <p style="margin: 0; opacity: 0.7;">Mechanistic Interpretability · Alignment Science · Inference Optimization</p>
   </div>
 </div>
 
-Hi, I'm Yathin Reddy Duvuru (Yahtze), an M.S. Computer Science student at NYU Tandon working on making LLM systems faster, more reliable, and easier to trust.
+Hi, I'm Yathin Reddy Duvuru (Yahtze), an M.S. Computer Science student at NYU Tandon. I work at the intersection of ML research and LLM systems, focused on understanding models from the inside and making them faster and cheaper to run.
 
-I spend most of my time across the LLM application stack: adaptive RAG pipelines, multimodal embedding infrastructure with durable reindexing, multi-agent orchestration, and the observability and evaluation tooling that keeps these systems measurable in production. Along the way I've migrated a platform to a multi-agent LangGraph architecture (+35% task completion), cut cloud dependence for a geospatial platform while growing its storage 10×, sped up a coastal flood-damage simulator up to 76× with batched GPU PyTorch, and built hybrid retrieval and semantic caching that serve repeat queries in under 75ms. See my [[projects]] for the details.
+Most recently, I've been helping build NYU's Pilot GenAI platform. When I joined, it was limited to a single fixed text-embedding model and reduced images to written descriptions. I built a provider-abstracted embedding layer, added native multimodal retrieval for images and video, and put a durable reindexing pipeline behind it so teams can switch models without risky downtime. In parallel, I do research at the CERA lab, where I rewrote a coastal flood-damage simulator as batched GPU PyTorch to make training and search practical, and load-tested the GeoFlood platform to find where it bottlenecks under many concurrent viewers. More in my [[experience]] and [[projects]].
 
-My research roots are in interpretability. I published work on explainable LSTM forecasting for solar power, and now I use attribution methods together with grounding and segmentation models (Transformer Explainability, GroundingDINO, SAM) to probe where vision-language models look and why they fail. I care about evaluation methods that make AI systems transparent, auditable, and trustworthy. More in my [[experience]].
+My interest in model internals started with undergraduate research on explainable LSTM forecasting for solar power, and it carries into my current work applying attribution and grounding methods to see where vision-language models look and why they fail. At CERA, I'm also working on UrbanRL, a reinforcement learning framework for adaptive coastal flood defense investment in Lower Manhattan. There, I'm asking how a learned policy allocates a limited budget across space and time, and how that compares with optimized non-adaptive baselines.
 
-Lately I've been going deeper into the models themselves: speculative decoding and other inference optimizations, LLM post-training, and preference optimization, all aimed at better quality at lower latency and serving cost. If any of that overlaps with what you're working on, feel free to [[contact]] me.
+**I'm looking for ML research and engineering roles in interpretability, alignment science, and inference and systems optimization. If that fits what you're building, [[contact]] me.**
 
 ## Technical Skills
 
