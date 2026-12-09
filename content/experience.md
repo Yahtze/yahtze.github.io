@@ -3,8 +3,6 @@ title: Experience
 order: 3
 ---
 
-My path into AI started at SRM Institute in Chennai, where I built a foundation in machine learning and time-series forecasting, published a paper on explainable LSTM models for solar power, and won the Department Silver Medal at Research Day 2025. That work sparked a lasting interest in interpretability and trustworthy AI. I'm now pursuing my M.S. in Computer Science at NYU Tandon (GPA 3.95/4.0), where I've worked across research and engineering: auditing vision-language models with explainability tools at NYU's Center for Urban Science and Progress, building multimodal embedding infrastructure at NYU's AI Center of Excellence, and, earlier, rebuilding a multi-agent LangGraph platform at NYU Stern.
-
 ## New York University, Center for Urban Science and Progress
 
 **Brooklyn, NY**
@@ -22,6 +20,8 @@ My path into AI started at SRM Institute in Chennai, where I built a foundation 
 - Ported the coastal flood and damage simulators for the lower Manhattan adaptation study from NumPy to batched float32 PyTorch, running 9x to 44x faster (flood) and 12x to 76x faster (damage) on an Apple GPU at 32 to 4,000 storms per call.
   <!-- HIDDEN: - Validated the float32 path against the original float64 models: 3.7e-6 m maximum flood-height error and zero damage-model decision flips across 384M comparisons, with a float64 PyTorch reference matching to 1e-15. -->
 - Cut PPO training time per update from 7.1 s to 0.375 s (about 19x) with batched environments, and sped up PSO plan scoring about 10x at default size (projected from per-plan timings, not a full run).
+- Trained a PPO policy for adaptive seawall investment in Lower Manhattan under five NPCC4 sea-level trajectories, a \$1B budget, and noisy sea-level readings, reaching \$1.752B mean present-value cost over 3 seeds against \$1.771B for staged PSO on 200 held-out storm timelines. The margin is within seed noise, and a sea-level-aware oracle PSO reaches \$1.727B, so the policy captures \$0.019B of the \$0.044B gap.
+- Compared Beta, Dirichlet, and total-split action parameterizations with date and division build gates, and ran multi-seed GPU training and PSO baselines on NYU's Torch cluster through submit, monitor, and fetch tooling.
 
 ---
 

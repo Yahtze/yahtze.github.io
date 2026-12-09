@@ -5,6 +5,17 @@ order: 2
 
 A collection of things I've built.
 
+## [[projects/activation-harvesting-vllm|Activation Harvesting for vLLM]]
+
+**vLLM, PyTorch, Triton, CUDA, Nsight Systems** | *Nov – Dec 2026* | [GitHub](https://github.com/Yahtze/activation-harvesting-vllm)
+
+- Built a vLLM sink connector that captures hidden states with one packed gather per step from the paged cache, adding at most 0.20% overhead over a no-op connector at 2M tokens (5 repetitions, Qwen2.5-0.5B on an RTX 6000 Ada) and matching the stock connector bitwise.
+- Benchmarked 10M-token activation capture, where the stock vLLM connector ran 22% faster than a naive Hugging Face loop (93,317 vs 76,649 tokens/s), and used Nsight Systems traces to attribute the idle GPU time to synchronous disk writes and the post-generate write drain.
+- Wrote a fused Triton gather-and-quantize kernel for FP8 and INT8 that reaches 86 to 88% of peak memory bandwidth and runs 14x (FP8) and 28x (INT8) faster than unfused PyTorch, with FP8 cosine similarity of 0.9999 on outlier-heavy data; switched INT8 to group scaling after per-token scaling fell to 0.9987.
+- Built a pinned ring buffer feeding a shuffling sharded disk sink, then traced its back-pressure to fsync rather than disk bandwidth (the disk sustained 3.7 to 4.0 GB/s against 0.58 GB/s of capture). O_DIRECT writes recovered about 71% of the fsync gap, and at 10M tokens the sink added 1.02% overhead over a no-op connector (0.35% for FP8 shards) with writes included.
+
+---
+
 ## [[projects/rag-document-qa|Full-Stack RAG Document QA System]]
 
 **FastAPI, React, Qdrant, Redis, Celery, PostgreSQL** | *Jun 2026* | [GitHub](https://github.com/Yahtze/QA_RAG)

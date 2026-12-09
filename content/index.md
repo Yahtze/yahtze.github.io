@@ -31,7 +31,7 @@ PyTorch, PyTorch Lightning, TensorFlow, Hugging Face Transformers, Scikit-learn,
 SHAP, Captum, Transformer Explainability, GroundingDINO, SAM
 
 **LLM Training & Inference:**
-Hugging Face Accelerate, TRL, PEFT/LoRA, GRPO, bitsandbytes, vLLM, Triton Inference Server, MLX, Speculative Decoding, KV Caching, FP8/BF16 Mixed Precision
+Hugging Face Accelerate, TRL, PEFT/LoRA, GRPO, bitsandbytes, vLLM, vLLM KV Connectors, Triton Inference Server, Triton GPU Kernels, Nsight Systems, MLX, Speculative Decoding, KV Caching, FP8/BF16 Mixed Precision
 
 **Generative AI & Agents:**
 LangChain, LangGraph, LangSmith, LlamaIndex, Nano-GraphRAG, Qdrant, ChromaDB, Ollama, Chainlit, Coding CLIs (Codex, Claude Code, OpenCode)
