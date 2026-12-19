@@ -1,0 +1,201 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.65in}
+\addtolength{\textheight}{1.3in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-9pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-8pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+% Start a new page if less than #1 of vertical space remains (keeps headings with their first bullets)
+\newcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-3pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & #4 \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+
+
+\begin{center}
+    \textbf{\Huge \scshape Yathin Reddy Duvuru} \\ \vspace{1pt}
+    \small New York, NY $|$ +1(347)370-7987 $|$ \href{mailto:yathin.reddy.duvuru@nyu.edu}{\underline{yathin.reddy.duvuru@nyu.edu}} $|$
+    \href{https://linkedin.com/in/duvuru-yathin-reddy}{\underline{LinkedIn}} $|$
+    \href{https://github.com/Yahtze}{\underline{GitHub}} $|$
+    \href{https://yahtze.github.io/}{\underline{Portfolio}}
+\end{center}
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {New York University, Tandon School of Engineering}{New York, NY}
+      {Master of Science in Computer Science (GPA - 3.95/4.0)}{Sep 2025 - May 2027}
+    \resumeSubheading
+      {SRM Institute of Science and Technology}{Chennai, India}
+      {Bachelor of Technology in Computer Science and Engineering (GPA - 9.49/10.0)}{Sep 2021 - May 2025}
+  \resumeSubHeadingListEnd
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages \& Frameworks}{: Python, C/C++, SQL, PyTorch, PyTorch Lightning, TensorFlow, Hugging Face Transformers, Scikit-learn, OpenCV, XGBoost} \\
+     \textbf{Research \& Explainability}{: SHAP, Captum, Transformer Explainability, GroundingDINO, SAM, Hydra, MLflow, Genetic Algorithms, Time-Series Forecasting} \\
+     \textbf{LLM Training \& Inference}{: Hugging Face Accelerate, TRL, PEFT/LoRA, GRPO, vLLM, Speculative Decoding, KV Caching, FP8/BF16 Mixed Precision} \\
+     \textbf{Generative AI \& Agents}{: LangGraph, LangSmith, LlamaIndex, Nano-GraphRAG, Qdrant, Ollama} \\
+     \textbf{Tools}{: NumPy, Matplotlib, Seaborn, Docker, Linux, Git}
+    }}
+ \end{itemize}
+
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {New York University, Center for Urban Science and Progress}{Brooklyn, NY}
+      {TREx Research Fellow}{June 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Created a \textbf{comparative evaluation pipeline} for a fine-tuned RemoteCLIP model (RoofNet), using \textbf{Transformer Explainability, GroundingDINO, and SAM} for \textbf{model attention analysis} on a hold-out set of 625 satellite images.}
+        \resumeItem{Designed \textbf{preprocessing pipelines for external remote sensing datasets} (class remapping, crop generation) to \textbf{benchmark frozen-weight transfer learning} of RoofNet.}
+        \resumeItem{Ported coastal flood and damage simulators to \textbf{batched float32 PyTorch}, \textbf{9--44$\times$ (flood) and 12--76$\times$ (damage) faster}; validated against float64 models with \textbf{3.7e-6 m maximum flood-height error}, \textbf{zero decision flips across 384M comparisons}, and a float64 reference matching to 1e-15.}
+        \resumeItem{Cut \textbf{PPO} training time per update from 7.1 s to 0.375 s (\textbf{about 19$\times$}) with batched environments.}
+        \resumeItem{Trained a \textbf{PPO policy for adaptive seawall investment} in Lower Manhattan under five NPCC4 sea-level trajectories and a \$1B budget, reaching \textbf{\$1.752B} mean cost over 3 seeds against \textbf{\$1.771B} for staged PSO on 200 held-out storm timelines (within seed noise; sea-level-aware oracle PSO: \$1.727B).}
+        \resumeItem{Compared Beta, Dirichlet, and total-split action parameterizations with date and division build gates, and ran multi-seed GPU training and PSO baselines on NYU's Torch cluster through submit, monitor, and fetch tooling.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {New York University RIT, AI Center of Excellence}{Brooklyn, NY}
+      {Full Stack GenAI Developer}{June 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Replaced the hardcoded embedding model on NYU's Pilot GenAI platform with a \textbf{provider-abstracted embedding service} and admin-selectable model registry, and built \textbf{native multimodal retrieval} on Gemini embeddings for images, video, and complex PDFs.}
+        \resumeItem{Built a \textbf{durable RQ reindexing pipeline} for embedding model changes with idempotent writes, progress and retry tracking, and a \textbf{retrieval gate that blocks queries on partial indexes}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {SRM Institute of Science and Technology}{Chennai, India}
+      {Undergraduate Researcher}{Aug 2024 -- May 2025}
+      \resumeItemListStart
+        \resumeItem{Researched \textbf{PyTorch LSTM} networks for \textbf{solar power time-series forecasting} and integrated \textbf{eXplainable AI} to guide feature selection, achieving a \textbf{40\% reduction in training time}.}
+        \resumeItem{Engineered \textbf{polynomial feature augmentation} for a \textbf{10\% RMSE reduction} over statistical and regression baselines.}
+        \resumeItem{Developed a \textbf{Genetic Algorithm} for \textbf{automated hyperparameter optimization}, reducing RMSE by a further \textbf{4\%}.}
+        \resumeItem{Published at Springer LNNS 2024; awarded the \textbf{Department Silver Medal} at SRM Research Day 2025.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Projects}
+  \resumeSubHeadingListStart
+
+        \resumeProjectHeading
+            {\textbf{Activation Harvesting for vLLM} $|$ \emph{vLLM, PyTorch, Triton, CUDA, Nsight Systems}}{Nov 2026 -- Dec 2026}
+            \resumeItemListStart
+                \resumeItem{Built a \textbf{vLLM connector} that harvests residual-stream hidden states at corpus scale, matching the stock connector bitwise with \textbf{at most 0.20\% overhead} at 2M tokens, and profiled capture with \textbf{Nsight Systems} (Qwen2.5-0.5B, RTX 6000 Ada).}
+                \resumeItem{Wrote a \textbf{Triton FP8/INT8 quantizer} at \textbf{86--88\% of peak bandwidth} with FP8 cosine similarity \textbf{0.9999}, and a shuffling sharded sink adding \textbf{1.02\%} overhead at 10M tokens.}
+            \resumeItemListEnd
+
+        \resumeProjectHeading
+            {\textbf{Speculative Decoding for Efficient LLM Inference} $|$ \emph{PyTorch, Hugging Face Transformers, CUDA}}{Jul 2026}
+            \resumeItemListStart
+                \resumeItem{Built a modular \textbf{speculative decoding} framework for the SmolLM family, implementing the original draft--verify algorithm with an \textbf{exact accept/reject and residual-resampling rule}.}
+            \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+\section{Publications}
+\resumeSubHeadingListStart
+  \item Yathin Reddy D., Seshank M., Saranya P.
+  \textit{Photovoltaic Cell Power Forecasting Using LSTM with XAI Integration}.
+  Springer LNNS, 2024.
+  \href{https://doi.org/10.1007/978-981-96-7514-2_22}{\underline{doi:10.1007/978-981-96-7514-2\_22}}
+\resumeSubHeadingListEnd
+
+\end{document}

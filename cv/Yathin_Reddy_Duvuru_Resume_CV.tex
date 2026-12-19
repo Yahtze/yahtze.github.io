@@ -135,7 +135,7 @@
      \textbf{Languages \& Backend}{: Python, C/C++, SQL, JavaScript, TypeScript, FastAPI, Flask, SQLAlchemy, PostgreSQL, MongoDB, Redis, Celery} \\
      \textbf{ML \& Research}{: PyTorch, PyTorch Lightning, TensorFlow, Hugging Face Transformers, Scikit-learn, OpenCV, XGBoost, LightGBM, Hydra, MLflow, Apache Spark} \\
      \textbf{Explainability}{: SHAP, Captum, Transformer Explainability, GroundingDINO, SAM} \\
-     \textbf{LLM Training \& Inference}{: Hugging Face Accelerate, TRL, PEFT/LoRA, GRPO, bitsandbytes, vLLM, Triton Inference Server, MLX, Speculative Decoding, KV Caching, FP8/BF16 Mixed Precision} \\
+     \textbf{LLM Training \& Inference}{: Hugging Face Accelerate, TRL, PEFT/LoRA, GRPO, bitsandbytes, vLLM, vLLM KV Connectors, Triton Inference Server, Triton GPU Kernels, Nsight Systems, MLX, Speculative Decoding, KV Caching, FP8/BF16 Mixed Precision} \\
      \textbf{Generative AI \& Agents}{: LangChain, LangGraph, LangSmith, LlamaIndex, Nano-GraphRAG, Qdrant, ChromaDB, Ollama, Chainlit, Coding CLIs (Codex, Claude Code, OpenCode)} \\
      \textbf{Cloud \& DevOps}{: AWS (Lambda, API Gateway, DynamoDB, DAX), Docker, Kubernetes, Helm, Terraform, Ansible, ArgoCD, Prometheus, Grafana, Nginx, Linux, Git} \\
      \textbf{Data Analysis}{: NumPy, Matplotlib, Seaborn}
@@ -159,6 +159,8 @@
         \resumeItem{Ported the coastal flood and damage simulators for the lower Manhattan adaptation study from NumPy to \textbf{batched float32 PyTorch}, running \textbf{9--44$\times$ faster (flood) and 12--76$\times$ faster (damage)} on an Apple GPU at 32 to 4,000 storms per call.}
         \resumeItem{Validated the float32 path against the original float64 models: \textbf{3.7e-6 m maximum flood-height error} and \textbf{zero damage-model decision flips across 384M comparisons}, with a float64 PyTorch reference matching to 1e-15.}
         \resumeItem{Cut \textbf{PPO} training time per update from 7.1 s to 0.375 s (\textbf{about 19$\times$}) with batched environments, and sped up \textbf{PSO} plan scoring about 10$\times$ at default size (projected from per-plan timings).}
+        \resumeItem{Trained a \textbf{PPO policy for adaptive seawall investment} in Lower Manhattan under five NPCC4 sea-level trajectories, a \$1B budget, and noisy sea-level readings, reaching \textbf{\$1.752B} mean present-value cost over 3 seeds against \textbf{\$1.771B} for staged PSO on 200 held-out storm timelines (within seed noise); a sea-level-aware oracle PSO reaches \$1.727B, so the policy captures \$0.019B of the \$0.044B gap.}
+        \resumeItem{Compared Beta, Dirichlet, and total-split action parameterizations with date and division build gates, and ran multi-seed GPU training and PSO baselines on NYU's Torch cluster through submit, monitor, and fetch tooling.}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -196,6 +198,21 @@
     \resumeSubHeadingListStart
 
         \resumeProjectHeading
+            {\textbf{Activation Harvesting for vLLM} $|$ \emph{vLLM, PyTorch, Triton, CUDA, Nsight Systems}}{Nov 2026 -- Dec 2026}
+            \resumeItemListStart
+                \resumeItem{Built a \textbf{vLLM sink connector} that captures hidden states with one packed gather per step from the paged cache, adding \textbf{at most 0.20\% overhead} over a no-op connector at 2M tokens (5 repetitions, Qwen2.5-0.5B on an RTX 6000 Ada) and matching the stock connector bitwise.}
+                \resumeItem{Benchmarked \textbf{10M-token} activation capture, where the stock vLLM connector ran \textbf{22\% faster} than a naive Hugging Face loop (93,317 vs 76,649 tokens/s), and used \textbf{Nsight Systems} traces to attribute idle GPU time to synchronous disk writes and the post-generate write drain.}
+                \resumeItem{Wrote a fused \textbf{Triton FP8/INT8 gather-quantize kernel} reaching \textbf{86--88\% of peak memory bandwidth}, \textbf{14$\times$ (FP8) and 28$\times$ (INT8) faster} than unfused PyTorch, with FP8 cosine similarity of 0.9999; switched INT8 to group scaling after per-token scaling fell to 0.9987 on outlier-heavy data.}
+                \resumeItem{Built a pinned \textbf{ring buffer} feeding a shuffling \textbf{sharded disk sink} and traced its back-pressure to \textbf{fsync rather than disk bandwidth} (3.7--4.0 GB/s available vs 0.58 GB/s written); \textbf{O\_DIRECT} writes recovered about 71\% of the fsync gap, and at 10M tokens the sink added \textbf{1.02\% overhead} (0.35\% for FP8 shards) over a no-op connector with writes included.}
+            \resumeItemListEnd
+
+        \resumeProjectHeading
+            {\textbf{Speculative Decoding for Efficient LLM Inference} $|$ \emph{PyTorch, Hugging Face Transformers, CUDA}}{Jul 2026}
+            \resumeItemListStart
+                \resumeItem{Built a modular \textbf{speculative decoding} framework for the SmolLM family, implementing the original draft--verify algorithm with an exact accept/reject and residual-resampling rule, configurable top-k, top-p, and temperature sampling, and a \textbf{127-test} CPU suite.}
+            \resumeItemListEnd
+
+        \resumeProjectHeading
             {\textbf{Full-Stack RAG Document QA System} $|$ \emph{FastAPI, React, Qdrant, Redis, Celery, PostgreSQL}}{Jun 2026}
             \resumeItemListStart
                 \resumeItem{Engineered a \textbf{hybrid RAG pipeline} using \textbf{Reciprocal Rank Fusion (RRF) to fuse BM25 and semantic vector search}, dynamically filtering candidate documents down to the \textbf{top-k optimal context chunks} for \textbf{SSE answer streaming}.}
@@ -227,12 +244,6 @@
                 \resumeItem{Engineered a \textbf{Computer Vision} pipeline processing 100K+ frames, utilizing PyTorch and OpenCV for player and ball detection with \textbf{Roboflow} models.}
                 \resumeItem{Improved pipeline performance by replacing SAM2-based segmentation with \textbf{ByteTrack tracking}, achieving a \textbf{27x speedup} (for a 20-minute clip) to resolve compute bottlenecks.}
                 \resumeItem{Added a \textbf{local RAG-based QA system} over 10K+ tokens of game commentary using \textbf{Ollama} and \textbf{Qdrant} for context-aware gameplay insights.}
-            \resumeItemListEnd
-
-        \resumeProjectHeading
-            {\textbf{Speculative Decoding for Efficient LLM Inference} $|$ \emph{PyTorch, Hugging Face Transformers, CUDA}}{Jul 2026}
-            \resumeItemListStart
-                \resumeItem{Built a modular \textbf{speculative decoding} framework for the SmolLM family, implementing the original draft--verify algorithm with an exact accept/reject and residual-resampling rule, configurable top-k, top-p, and temperature sampling, and a \textbf{127-test} CPU suite.}
             \resumeItemListEnd
 
     \resumeSubHeadingListEnd
